@@ -303,6 +303,33 @@
     solutions, TRPY AI is ready to help.
   </p>
 
+  <form id="enquiry-form">
+    <input type="text" id="client-name"
+      placeholder="Your name or business name" required>
+
+    <input type="email" id="client-email"
+      placeholder="Your email address" required>
+
+    <select id="client-service" required>
+      <option value="">Choose a service</option>
+      <option value="Graphic Design">Graphic Design</option>
+      <option value="Website Design">Website Design</option>
+      <option value="AI-Assisted Content">AI-Assisted Content</option>
+      <option value="Digital Catalogues">Digital Catalogues</option>
+      <option value="Other">Other</option>
+    </select>
+
+    <textarea id="project-details"
+      placeholder="Tell us briefly about your project"
+      rows="5" required></textarea>
+
+    <button type="submit" class="btn">
+      Send Enquiry
+    </button>
+  </form>
+
+  <p>Or contact us directly:</p>
+
   <a class="btn" href="mailto:youdubatimipre@gmail.com">
     Contact TRPY AI
   </a>
@@ -333,5 +360,27 @@
   font-size: 16px; z-index: 1000;">
   ↑ Top
 </button>
+  <script>
+  document.getElementById("enquiry-form").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const name = document.getElementById("client-name").value;
+    const email = document.getElementById("client-email").value;
+    const service = document.getElementById("client-service").value;
+    const details = document.getElementById("project-details").value;
+
+    const subject = encodeURIComponent("New TRPY AI Project Enquiry");
+
+    const body = encodeURIComponent(
+      "Name or Business: " + name + "\n" +
+      "Email: " + email + "\n" +
+      "Service Needed: " + service + "\n\n" +
+      "Project Details:\n" + details
+    );
+
+    window.location.href =
+      "mailto:youdubatimipre@gmail.com?subject=" + subject + "&body=" + body;
+  });
+</script>
 </body>
 </html>
