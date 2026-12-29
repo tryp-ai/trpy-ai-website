@@ -74,10 +74,9 @@
       font-size: clamp(36px, 6vw, 58px);
       margin-bottom: 20px;
     }
-
-    .hero h1 span {
-      color: #54d6ff;
-    }
+.hero h1 #typing-accent {
+  color: #54d6ff;
+}
 
     .hero p {
       max-width: 650px;
@@ -291,8 +290,9 @@ footer a:hover {
 
   <main>
     <section class="hero" id="home">
-      <h1>Building Smarter Digital <span>Experiences</span></h1>
-
+     <h1>
+  <span id="typing-main"></span><span id="typing-accent"></span>
+</h1>
       <p>
       TRPY AI combines technology, research and artificial intelligence to create innovative digital solutions wthat help businesses progress towards the future.
       </p>
@@ -489,6 +489,30 @@ footer a:hover {
   sections.forEach((section) => {
     observer.observe(section);
   });
+</script>
+  <script>
+  const mainText = "Building Smarter Digital ";
+  const accentText = "Experiences";
+
+  const mainElement = document.getElementById("typing-main");
+  const accentElement = document.getElementById("typing-accent");
+
+  let mainIndex = 0;
+  let accentIndex = 0;
+
+  function typeHeadline() {
+    if (mainIndex < mainText.length) {
+      mainElement.textContent += mainText.charAt(mainIndex);
+      mainIndex++;
+      setTimeout(typeHeadline, 75);
+    } else if (accentIndex < accentText.length) {
+      accentElement.textContent += accentText.charAt(accentIndex);
+      accentIndex++;
+      setTimeout(typeHeadline, 75);
+    }
+  }
+
+  window.addEventListener("load", typeHeadline);
 </script>
 </body>
 </html>
