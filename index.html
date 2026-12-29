@@ -132,7 +132,19 @@ section.revealed {
   border-radius: 12px;
   transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
 }
+#testimonials .service {
+  position: relative;
+  border-top: 3px solid #54d6ff;
+}
 
+#testimonials .service::before {
+  content: "“";
+  display: block;
+  font-size: 48px;
+  color: #54d6ff;
+  line-height: 1;
+  margin-bottom: 12px;
+}
 .service:hover {
   transform: translateY(-8px);
   border-color: #54d6ff;
