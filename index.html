@@ -96,10 +96,18 @@
       font-weight: bold;
     }
 
-    section {
-      padding: 75px 8%;
-      text-align: center;
-    }
+   section {
+  padding: 75px 8%;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+section.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
 
     section h2 {
       font-size: 34px;
@@ -462,6 +470,24 @@ footer a:hover {
 
     window.location.href =
       "mailto:youdubatimipre@gmail.com?subject=" + subject + "&body=" + body;
+  });
+</script>
+  <script>
+  const sections = document.querySelectorAll("section");
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("revealed");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.15
+  });
+
+  sections.forEach((section) => {
+    observer.observe(section);
   });
 </script>
 </body>
