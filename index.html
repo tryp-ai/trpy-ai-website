@@ -125,13 +125,19 @@ section.revealed {
       gap: 22px;
     }
 
-    .service {
-      background: #121d32;
-      padding: 30px 22px;
-      border: 1px solid #253b5b;
-      border-radius: 12px;
-    }
+ .service {
+  background: #121d32;
+  padding: 30px 22px;
+  border: 1px solid #253b5b;
+  border-radius: 12px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
 
+.service:hover {
+  transform: translateY(-8px);
+  border-color: #54d6ff;
+  box-shadow: 0 0 18px rgba(84, 214, 255, 0.25);
+}
     .service h3 {
       color: #54d6ff;
       margin-bottom: 12px;
