@@ -36,7 +36,14 @@
   text-shadow: 0 0 8px rgba(84, 214, 255, 0.5);
   transition: text-shadow 0.3s ease;
 }
+.header-logo {
+  filter: drop-shadow(0 0 8px rgba(84, 214, 255, 0.6));
+  transition: filter 0.3s ease;
+}
 
+.header-logo:hover {
+  filter: drop-shadow(0 0 16px rgba(84, 214, 255, 1));
+}
 .logo:hover {
   text-shadow: 0 0 15px rgba(84, 214, 255, 0.9);
 }
@@ -248,8 +255,10 @@ footer a:hover {
 <body>
 
   <header>
-    
-<img src="assets/trpy-ai-logo.png" alt="TRPY AI - AI & Digital Studio" style="width: 85px; height: 85px; object-fit: contain;">
+    <img src="assets/trpy-ai-logo.png"
+     alt="TRPY AI - AI & Digital Studio"
+     class="header-logo"
+     style="width: 85px; height: 85px; object-fit: contain;">
 <button class="menu-toggle" onclick="toggleMenu()">☰</button>
 
 <nav id="nav-menu">
