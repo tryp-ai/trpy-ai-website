@@ -189,97 +189,96 @@ function generateIdeas() {
     .map(item => item.trim())
     .filter(Boolean);
 
-  if (productList.length === 0) {
+  if (!productList.length) {
     results.textContent = "Please enter at least one product.";
     return;
   }
 
-  const campaigns = [
+  const platformTips = {
+    Instagram: "Use an attractive photo, carousel or short Reel.",
+    Facebook: "Use an engaging image and invite people to comment or share.",
+    TikTok: "Use a short, creative video with a strong opening.",
+    LinkedIn: "Use a professional post explaining the product's value."
+  };
+
+  const styles = [
     {
-      title: "Product Discovery",
-      format: "Product photo or carousel",
-      objective: "Help potential customers discover the product.",
-      strategy: "Show the product clearly and highlight its real features.",
-      audience: "People who may be interested in this product.",
+      name: "Curiosity",
       caption: product =>
-        "Have you discovered " + product + " at " + business +
-        "? Here's something worth exploring. What would you like to know about it?",
-      cta: "Tell us what interests you most!"
+        "Have you discovered " + product +
+        "? Here's something interesting to explore at " +
+        business + ". What would you like to know about it?"
     },
     {
-      title: "Behind the Product",
-      format: "Short video or photo series",
-      objective: "Build familiarity and trust.",
-      strategy: "Show an authentic part of the product preparation, packaging or presentation process.",
-      audience: "People curious about how the business operates.",
+      name: "Storytelling",
       caption: product =>
-        "There's a story behind every " + product +
-        ". Take a closer look at what makes this offering special at " +
-        business + ".",
-      cta: "Follow us for more behind-the-scenes content!"
+        "Every product has a story. Today, we're shining a spotlight on " +
+        product + " from " + business +
+        ". Discover what makes this offering worth exploring."
     },
     {
-      title: "Customer Conversation",
-      format: "Poll or interactive post",
-      objective: "Encourage audience participation.",
-      strategy: "Ask a simple question related to the product.",
-      audience: "Existing followers and potential customers.",
+      name: "Engagement",
       caption: product =>
         "Let's talk about " + product +
-        "! What would you most like to know about it?",
-      cta: "Share your thoughts in the comments!"
-    },
-    {
-      title: "Product Spotlight",
-      format: "Feature graphic or short video",
-      objective: "Present the product's value.",
-      strategy: "Highlight accurate features, uses and customer benefits.",
-      audience: "People considering the product.",
-      caption: product =>
-        "Today's spotlight is on " + product +
-        "! Discover what " + business +
-        " has to offer and find out whether it's right for you.",
-      cta: "Explore the product and learn more!"
+        "! What interests you most about it? Share your thoughts below."
     }
   ];
 
-  results.replaceChildren();
+  const resultsHeading = document.createElement("h2");
+  resultsHeading.textContent = "V5 Campaign Planner: " + business;
 
-  const heading = document.createElement("h2");
-  heading.textContent = "Your V4 Campaign Plan: " + business;
-  results.appendChild(heading);
+  results.replaceChildren(resultsHeading);
 
   const intro = document.createElement("p");
   intro.textContent =
-    "Platform: " + platform + " | Main objective: " + goal;
+    "Platform: " + platform + " | Goal: " + goal;
   results.appendChild(intro);
 
-  productList.forEach(function(product, index) {
-    const campaign = campaigns[index % campaigns.length];
+  const tip = document.createElement("p");
+  tip.textContent = "Platform tip: " +
+    (platformTips[platform] || "Choose a suitable visual format.");
+  results.appendChild(tip);
 
+  productList.forEach(function(product) {
     const card = document.createElement("div");
     card.className = "idea";
 
-    const fields = [
-      ["Campaign concept", campaign.title],
-      ["Featured product", product],
-      ["Suggested content format", campaign.format],
-      ["Suggested caption", campaign.caption(product)],
-      ["Campaign objective", goal],
-      ["Target audience", campaign.audience],
-      ["Marketing strategy", campaign.strategy],
-      ["Call to action", campaign.cta]
-    ];
+    const title = document.createElement("h3");
+    title.textContent = "Campaign: " + product;
+    card.appendChild(title);
 
-    fields.forEach(function(field) {
-      const subheading = document.createElement("h3");
-      subheading.textContent = field[0];
+    styles.forEach(function(style, index) {
+      const styleHeading = document.createElement("h3");
+      styleHeading.textContent =
+        "Caption " + (index + 1) + ": " + style.name;
 
-      const paragraph = document.createElement("p");
-      paragraph.textContent = field[1];
+      const caption = document.createElement("p");
+      caption.textContent = style.caption(product);
 
-      card.append(subheading, paragraph);
+      card.append(styleHeading, caption);
     });
+
+    const strategyHeading = document.createElement("h3");
+    strategyHeading.textContent = "Content strategy";
+
+    const strategy = document.createElement("p");
+    strategy.textContent =
+      "Create content featuring " + product +
+      ". Focus on the campaign goal: " + goal +
+      ". " + platformTips[platform];
+
+    const ctaHeading = document.createElement("h3");
+    ctaHeading.textContent = "Call to action";
+
+    const cta = document.createElement("p");
+    cta.textContent =
+      "Invite your audience to learn more about " + product +
+      " and share their opinions.";
+
+    card.append(
+      strategyHeading, strategy,
+      ctaHeading, cta
+    );
 
     results.appendChild(card);
   });
