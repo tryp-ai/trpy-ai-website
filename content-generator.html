@@ -168,88 +168,101 @@
 
   </main>
 
-  <script>
-    function generateIdeas() {
-      const business =
-        document.getElementById("business").value.trim();
+ 
+<script>
+  function generateIdeas() {
+    const business = document.getElementById("business").value.trim();
+    const products = document.getElementById("products").value.trim();
+    const platform = document.getElementById("platform").value;
+    const goal = document.getElementById("goal").value;
+    const results = document.getElementById("results");
 
-      const products =
-        document.getElementById("products").value.trim();
+    if (!business || !products) {
+      results.textContent =
+        "Please enter your business name and products or services.";
+      return;
+    }
 
-      const platform =
-        document.getElementById("platform").value;
-
-      const goal =
-        document.getElementById("goal").value;
-
-      const results =
-        document.getElementById("results");
-
-      if (!business || !products) {
-        results.textContent =
-          "Please enter your business name and products or services.";
-        return;
+    const ideas = [
+      {
+        title: "Behind the Scenes",
+        description: "Show your audience how " + business +
+          " creates or delivers " + products + ".",
+        caption: "Ever wondered what goes into creating " + products +
+          "? Take a look behind the scenes at " + business +
+          "! We love sharing our process with you.",
+        cta: "Follow us for more behind-the-scenes moments."
+      },
+      {
+        title: "Product Spotlight",
+        description: "Highlight one product or service and explain its value.",
+        caption: "Something special is waiting for you at " + business +
+          "! Discover what makes our " + products +
+          " worth exploring.",
+        cta: "Explore our products today!"
+      },
+      {
+        title: "Customer Education",
+        description: "Teach customers something useful about your products.",
+        caption: "Here's something interesting about " + products +
+          " that you might not know! At " + business +
+          ", we believe in helping our customers make informed choices.",
+        cta: "Share this post with someone who might find it useful."
+      },
+      {
+        title: "Creative Campaign",
+        description: "Create a campaign designed to " + goal + ".",
+        caption: "Discover more from " + business +
+          "! We're bringing you fresh ideas and exciting ways to explore " +
+          products + ".",
+        cta: "Visit our page and discover more!"
       }
+    ];
 
-      const ideas = [
-        {
-          title: "Behind the Scenes",
-          description:
-            "Show your audience how " + business +
-            " creates or delivers " + products + "."
-        },
-        {
-          title: "Product Spotlight",
-          description:
-            "Choose one product or service and explain " +
-            "what makes it useful to your customers."
-        },
-        {
-          title: "Customer Questions",
-          description:
-            "Create a post answering three common questions " +
-            "customers may have about " + business + "."
-        },
-        {
-          title: "Creative Campaign",
-          description:
-            "Develop a " + platform +
-            " campaign focused on " + goal +
-            " using your products or services."
-        }
-      ];
+    results.replaceChildren();
 
-      results.innerHTML = "<h2>Content Ideas for " +
-        escapeHTML(business) + "</h2>";
+    const heading = document.createElement("h2");
+    heading.textContent = "Content Ideas for " + business;
+    results.appendChild(heading);
 
-      ideas.forEach(function(idea) {
-        const card = document.createElement("div");
-        card.className = "idea";
+    ideas.forEach(function(idea) {
+      const card = document.createElement("div");
+      card.className = "idea";
 
-        const heading = document.createElement("h3");
-        heading.textContent = idea.title;
+      const title = document.createElement("h3");
+      title.textContent = idea.title;
 
-        const paragraph = document.createElement("p");
-        paragraph.textContent = idea.description;
+      const description = document.createElement("p");
+      description.textContent = idea.description;
 
-        card.appendChild(heading);
-        card.appendChild(paragraph);
-        results.appendChild(card);
-      });
-    }
+      const captionTitle = document.createElement("strong");
+      captionTitle.textContent = "Suggested Caption";
 
-    function escapeHTML(value) {
-      return value.replace(/[&<>"']/g, function(char) {
-        return {
-          "&": "&amp;",
-          "<": "&lt;",
-          ">": "&gt;",
-          '"': "&quot;",
-          "'": "&#39;"
-        }[char];
-      });
-    }
-  </script>
+      const caption = document.createElement("p");
+      caption.textContent = idea.caption;
 
+      const ctaTitle = document.createElement("strong");
+      ctaTitle.textContent = "Call to Action";
+
+      const cta = document.createElement("p");
+      cta.textContent = idea.cta;
+
+      const platformText = document.createElement("p");
+      platformText.textContent = "Suggested platform: " + platform;
+
+      card.append(
+        title,
+        description,
+        captionTitle,
+        caption,
+        ctaTitle,
+        cta,
+        platformText
+      );
+
+      results.appendChild(card);
+    });
+  }
+</script>
 </body>
 </html>
