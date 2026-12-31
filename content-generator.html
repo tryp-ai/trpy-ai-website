@@ -1,0 +1,255 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TRPY AI | Content Idea Generator</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #091426;
+      color: #ffffff;
+      padding: 30px 16px;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 40px auto;
+    }
+
+    .brand {
+      color: #55b8ff;
+      font-weight: bold;
+      letter-spacing: 2px;
+      margin-bottom: 25px;
+    }
+
+    h1 {
+      font-size: 34px;
+      margin-bottom: 12px;
+    }
+
+    .intro {
+      color: #aabbd0;
+      line-height: 1.7;
+      margin-bottom: 30px;
+    }
+
+    .panel {
+      background: #121f35;
+      border: 1px solid #263c5d;
+      border-radius: 14px;
+      padding: 25px;
+    }
+
+    label {
+      display: block;
+      margin: 18px 0 8px;
+      font-weight: bold;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 13px;
+      border-radius: 8px;
+      border: 1px solid #344967;
+      background: #091426;
+      color: white;
+      font-size: 15px;
+    }
+
+    textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    button {
+      width: 100%;
+      padding: 15px;
+      margin-top: 25px;
+      background: #1689e8;
+      border: none;
+      border-radius: 8px;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #0873cb;
+    }
+
+    #results {
+      margin-top: 25px;
+    }
+
+    .idea {
+      background: #172a45;
+      border: 1px solid #344967;
+      border-radius: 10px;
+      padding: 18px;
+      margin-top: 15px;
+      line-height: 1.7;
+    }
+
+    .idea h3 {
+      color: #55b8ff;
+      margin-bottom: 8px;
+    }
+
+    .footer {
+      text-align: center;
+      color: #8294aa;
+      margin-top: 35px;
+      font-size: 13px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="container">
+
+    <div class="brand">TRPY AI</div>
+
+    <h1>AI Content Idea Generator</h1>
+
+    <p class="intro">
+      Discover creative content ideas for your business.
+      Plan smarter campaigns and connect with your audience.
+    </p>
+
+    <section class="panel">
+
+      <label for="business">Business name</label>
+      <input id="business" type="text"
+        placeholder="e.g. Gourmet Twist">
+
+      <label for="products">What does your business offer?</label>
+      <textarea id="products"
+        placeholder="Describe your products or services"></textarea>
+
+      <label for="platform">Content platform</label>
+      <select id="platform">
+        <option>Instagram</option>
+        <option>Facebook</option>
+        <option>TikTok</option>
+        <option>LinkedIn</option>
+      </select>
+
+      <label for="goal">Campaign objective</label>
+      <select id="goal">
+        <option>Increase brand awareness</option>
+        <option>Promote products</option>
+        <option>Increase engagement</option>
+        <option>Educate customers</option>
+      </select>
+
+      <button onclick="generateIdeas()">
+        Generate Content Ideas
+      </button>
+
+      <div id="results" aria-live="polite"></div>
+
+    </section>
+
+    <div class="footer">
+      © 2026 TRPY AI. Building Smarter Digital Experiences.
+    </div>
+
+  </main>
+
+  <script>
+    function generateIdeas() {
+      const business =
+        document.getElementById("business").value.trim();
+
+      const products =
+        document.getElementById("products").value.trim();
+
+      const platform =
+        document.getElementById("platform").value;
+
+      const goal =
+        document.getElementById("goal").value;
+
+      const results =
+        document.getElementById("results");
+
+      if (!business || !products) {
+        results.textContent =
+          "Please enter your business name and products or services.";
+        return;
+      }
+
+      const ideas = [
+        {
+          title: "Behind the Scenes",
+          description:
+            "Show your audience how " + business +
+            " creates or delivers " + products + "."
+        },
+        {
+          title: "Product Spotlight",
+          description:
+            "Choose one product or service and explain " +
+            "what makes it useful to your customers."
+        },
+        {
+          title: "Customer Questions",
+          description:
+            "Create a post answering three common questions " +
+            "customers may have about " + business + "."
+        },
+        {
+          title: "Creative Campaign",
+          description:
+            "Develop a " + platform +
+            " campaign focused on " + goal +
+            " using your products or services."
+        }
+      ];
+
+      results.innerHTML = "<h2>Content Ideas for " +
+        escapeHTML(business) + "</h2>";
+
+      ideas.forEach(function(idea) {
+        const card = document.createElement("div");
+        card.className = "idea";
+
+        const heading = document.createElement("h3");
+        heading.textContent = idea.title;
+
+        const paragraph = document.createElement("p");
+        paragraph.textContent = idea.description;
+
+        card.appendChild(heading);
+        card.appendChild(paragraph);
+        results.appendChild(card);
+      });
+    }
+
+    function escapeHTML(value) {
+      return value.replace(/[&<>"']/g, function(char) {
+        return {
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;"
+        }[char];
+      });
+    }
+  </script>
+
+</body>
+</html>
