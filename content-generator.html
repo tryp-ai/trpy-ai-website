@@ -110,6 +110,18 @@ body {
   min-height: 100vh;
   padding: 35px 20px;
   line-height: 1.6;
+  animation: pageEnter 0.8s ease-out both;
+}
+    @keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 h1 {
   text-align: center;
