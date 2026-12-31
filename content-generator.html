@@ -169,100 +169,120 @@
   </main>
 
  
+
 <script>
-  function generateIdeas() {
-    const business = document.getElementById("business").value.trim();
-    const products = document.getElementById("products").value.trim();
-    const platform = document.getElementById("platform").value;
-    const goal = document.getElementById("goal").value;
-    const results = document.getElementById("results");
+function generateIdeas() {
+  const business = document.getElementById("business").value.trim();
+  const products = document.getElementById("products").value.trim();
+  const platform = document.getElementById("platform").value;
+  const goal = document.getElementById("goal").value;
+  const results = document.getElementById("results");
 
-    if (!business || !products) {
-      results.textContent =
-        "Please enter your business name and products or services.";
-      return;
+  if (!business || !products) {
+    results.textContent =
+      "Please enter your business name and products or services.";
+    return;
+  }
+
+  const productList = products.split(",")
+    .map(item => item.trim())
+    .filter(Boolean);
+
+  const ideas = [
+    {
+      title: "The Product Story",
+      product: productList[0],
+      concept: "Tell the story behind this product and what makes it worth discovering.",
+      caption: "Every product has a story. Today, we're putting " +
+        productList[0] + " in the spotlight. What makes it special to you?",
+      objective: "Increase product awareness.",
+      audience: "People interested in discovering new products.",
+      strategy: "Use a clear product photo or short video with an interesting opening question.",
+      cta: "Tell us what you think in the comments!",
+      schedule: "Monday"
+    },
+    {
+      title: "Behind the Scenes",
+      product: productList[1] || productList[0],
+      concept: "Give customers a closer look at the people and process behind the business.",
+      caption: "There's more to " + business +
+        " than what you see on the shelf! Take a peek behind the scenes and discover the work that goes into what we offer.",
+      objective: "Build trust and familiarity.",
+      audience: "Existing customers and people curious about the business.",
+      strategy: "Share authentic photos or a short video of the team or preparation process.",
+      cta: "Follow along for more behind-the-scenes moments!",
+      schedule: "Wednesday"
+    },
+    {
+      title: "The Customer Choice",
+      product: productList[2] || productList[0],
+      concept: "Invite customers to share their preferences and experiences.",
+      caption: "Let's settle this! If you could choose between " +
+        productList[0] + " and " + (productList[1] || productList[0]) +
+        ", which would you pick? We want to hear from you!",
+      objective: "Encourage audience engagement.",
+      audience: "Followers and existing customers.",
+      strategy: "Create a simple comparison graphic or poll.",
+      cta: "Comment with your favourite!",
+      schedule: "Friday"
+    },
+    {
+      title: "Discover Something New",
+      product: productList[productList.length - 1],
+      concept: "Introduce a product customers may not have explored yet.",
+      caption: "Have you discovered " +
+        productList[productList.length - 1] +
+        " yet? Here's another reason to explore what " +
+        business + " has to offer.",
+      objective: goal + ".",
+      audience: "Potential customers looking for new experiences.",
+      strategy: "Use an attractive product image and explain its features accurately.",
+      cta: "Explore our products and discover your next favourite!",
+      schedule: "Saturday"
     }
+  ];
 
-    const ideas = [
-      {
-        title: "Behind the Scenes",
-        description: "Show your audience how " + business +
-          " creates or delivers " + products + ".",
-        caption: "Ever wondered what goes into creating " + products +
-          "? Take a look behind the scenes at " + business +
-          "! We love sharing our process with you.",
-        cta: "Follow us for more behind-the-scenes moments."
-      },
-      {
-        title: "Product Spotlight",
-        description: "Highlight one product or service and explain its value.",
-        caption: "Something special is waiting for you at " + business +
-          "! Discover what makes our " + products +
-          " worth exploring.",
-        cta: "Explore our products today!"
-      },
-      {
-        title: "Customer Education",
-        description: "Teach customers something useful about your products.",
-        caption: "Here's something interesting about " + products +
-          " that you might not know! At " + business +
-          ", we believe in helping our customers make informed choices.",
-        cta: "Share this post with someone who might find it useful."
-      },
-      {
-        title: "Creative Campaign",
-        description: "Create a campaign designed to " + goal + ".",
-        caption: "Discover more from " + business +
-          "! We're bringing you fresh ideas and exciting ways to explore " +
-          products + ".",
-        cta: "Visit our page and discover more!"
-      }
+  results.replaceChildren();
+
+  const heading = document.createElement("h2");
+  heading.textContent = "Your Campaign Plan: " + business;
+  results.appendChild(heading);
+
+  const intro = document.createElement("p");
+  intro.textContent = "Platform: " + platform +
+    " | Main objective: " + goal;
+  results.appendChild(intro);
+
+  ideas.forEach(function(idea) {
+    const card = document.createElement("div");
+    card.className = "idea";
+
+    const fields = [
+      ["Campaign concept", idea.title],
+      ["Featured product", idea.product],
+      ["Content idea", idea.concept],
+      ["Suggested caption", idea.caption],
+      ["Campaign objective", idea.objective],
+      ["Target audience", idea.audience],
+      ["Marketing strategy", idea.strategy],
+      ["Call to action", idea.cta],
+      ["Suggested publishing day", idea.schedule]
     ];
 
-    results.replaceChildren();
+    fields.forEach(function(field) {
+      const heading = document.createElement("h3");
+      heading.textContent = field[0];
 
-    const heading = document.createElement("h2");
-    heading.textContent = "Content Ideas for " + business;
-    results.appendChild(heading);
+      const paragraph = document.createElement("p");
+      paragraph.textContent = field[1];
 
-    ideas.forEach(function(idea) {
-      const card = document.createElement("div");
-      card.className = "idea";
-
-      const title = document.createElement("h3");
-      title.textContent = idea.title;
-
-      const description = document.createElement("p");
-      description.textContent = idea.description;
-
-      const captionTitle = document.createElement("strong");
-      captionTitle.textContent = "Suggested Caption";
-
-      const caption = document.createElement("p");
-      caption.textContent = idea.caption;
-
-      const ctaTitle = document.createElement("strong");
-      ctaTitle.textContent = "Call to Action";
-
-      const cta = document.createElement("p");
-      cta.textContent = idea.cta;
-
-      const platformText = document.createElement("p");
-      platformText.textContent = "Suggested platform: " + platform;
-
-      card.append(
-        title,
-        description,
-        captionTitle,
-        caption,
-        ctaTitle,
-        cta,
-        platformText
-      );
-
-      results.appendChild(card);
+      card.append(heading, paragraph);
     });
-  }
+
+    results.appendChild(card);
+  });
+}
 </script>
+
 </body>
 </html>
