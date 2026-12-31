@@ -559,7 +559,8 @@ function toggleMenu() {
   font-size: 16px; z-index: 1000;">
   ↑ Top
 </button>
-  <script>
+
+<script>
   document.getElementById("enquiry-form").addEventListener("submit", function(event) {
     event.preventDefault();
 
@@ -577,8 +578,11 @@ function toggleMenu() {
       "Project Details:\n" + details
     );
 
- window.location.href =
-  "mailto:trpyaistudio@gmail.com?subject=" + subject + "&body=" + body;
+    const gmailUrl =
+      "https://mail.google.com/mail/?view=cm&fs=1&to=trpyaistudio@gmail.com&su=" +
+      subject + "&body=" + body;
+
+    window.open(gmailUrl, "_blank");
   });
 </script>
   <script>
