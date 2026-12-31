@@ -426,13 +426,7 @@ results.innerHTML = `
     results.textContent = "Please enter at least one product.";
     return;
   }
-results.innerHTML = `
-  <div class="loading-state">
-    <div class="loader"></div>
-    <p>Preparing your campaign...</p>
-    <small>TRPY AI Content Studio</small>
-  </div>
-`;
+
 const loadingMessages = [
   "Organizing your campaign ideas...",
   "Preparing your captions...",
@@ -445,7 +439,8 @@ for (const message of loadingMessages) {
   messageElement.textContent = message;
   await new Promise(resolve => setTimeout(resolve, 700));
 }
-results.replaceChildren(); 
+
+results.innerHTML = "";
   const platformTips = {
     Instagram: "Use an attractive photo, carousel or short Reel.",
     Facebook: "Use an engaging image and invite people to comment or share.",
@@ -477,8 +472,6 @@ results.replaceChildren();
   ];
 
   const allCampaigns = [];
-
-  results.replaceChildren();
 
   const heading = document.createElement("h2");
   heading.textContent = "V6 Campaign Planner: " + business;
