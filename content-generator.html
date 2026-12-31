@@ -163,7 +163,14 @@ select {
   outline: none;
   transition: border-color 0.2s, box-shadow 0.2s;
 }
-
+input:hover,
+textarea:hover,
+select:hover {
+  border-color: #3987ff;
+  box-shadow:
+    0 0 8px rgba(20, 44, 80, 0.7),
+    0 0 18px rgba(20, 44, 80, 0.45);
+}
 textarea {
   min-height: 110px;
   resize: vertical;
