@@ -445,6 +445,7 @@ for (const message of loadingMessages) {
   messageElement.textContent = message;
   await new Promise(resolve => setTimeout(resolve, 700));
 }
+results.replaceChildren(); 
   const platformTips = {
     Instagram: "Use an attractive photo, carousel or short Reel.",
     Facebook: "Use an engaging image and invite people to comment or share.",
