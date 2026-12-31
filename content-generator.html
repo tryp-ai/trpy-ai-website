@@ -7,111 +7,190 @@
   <title>TRPY AI | Content Idea Generator</title>
 
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+   
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
-    body {
-      font-family: Arial, sans-serif;
-      background: #091426;
-      color: #ffffff;
-      padding: 30px 16px;
-    }
+:root {
+  --bg: #080f1e;
+  --panel: #111d32;
+  --panel-light: #172641;
+  --blue: #3987ff;
+  --blue-light: #65a5ff;
+  --text: #f3f6fc;
+  --muted: #a6b4ca;
+  --border: #263956;
+}
 
-    .container {
-      max-width: 760px;
-      margin: 40px auto;
-    }
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background:
+    radial-gradient(circle at top right, #142c50 0%, transparent 35%),
+    var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  padding: 35px 20px;
+  line-height: 1.6;
+}
 
-    .brand {
-      color: #55b8ff;
-      font-weight: bold;
-      letter-spacing: 2px;
-      margin-bottom: 25px;
-    }
+h1 {
+  text-align: center;
+  font-size: clamp(28px, 5vw, 42px);
+  margin: 15px 0 8px;
+  letter-spacing: -1px;
+}
 
-    h1 {
-      font-size: 34px;
-      margin-bottom: 12px;
-    }
+h1 span {
+  color: var(--blue-light);
+}
 
-    .intro {
-      color: #aabbd0;
-      line-height: 1.7;
-      margin-bottom: 30px;
-    }
+body > p {
+  text-align: center;
+  color: var(--muted);
+  margin-bottom: 30px;
+}
 
-    .panel {
-      background: #121f35;
-      border: 1px solid #263c5d;
-      border-radius: 14px;
-      padding: 25px;
-    }
+label {
+  display: block;
+  margin: 18px 0 8px;
+  font-weight: 600;
+  color: #dce8fa;
+}
 
-    label {
-      display: block;
-      margin: 18px 0 8px;
-      font-weight: bold;
-    }
+input,
+textarea,
+select {
+  width: 100%;
+  padding: 14px 15px;
+  background: #0b1629;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 15px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
 
-    input, textarea, select {
-      width: 100%;
-      padding: 13px;
-      border-radius: 8px;
-      border: 1px solid #344967;
-      background: #091426;
-      color: white;
-      font-size: 15px;
-    }
+textarea {
+  min-height: 110px;
+  resize: vertical;
+}
 
-    textarea {
-      min-height: 100px;
-      resize: vertical;
-    }
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(57, 135, 255, 0.15);
+}
 
-    button {
-      width: 100%;
-      padding: 15px;
-      margin-top: 25px;
-      background: #1689e8;
-      border: none;
-      border-radius: 8px;
-      color: white;
-      font-size: 16px;
-      font-weight: bold;
-      cursor: pointer;
-    }
+button {
+  background: linear-gradient(135deg, #3987ff, #2464d8);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 13px 19px;
+  margin-top: 15px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
 
-    button:hover {
-      background: #0873cb;
-    }
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 20px rgba(57, 135, 255, 0.25);
+}
 
-    #results {
-      margin-top: 25px;
-    }
+button:active {
+  transform: scale(0.98);
+}
 
-    .idea {
-      background: #172a45;
-      border: 1px solid #344967;
-      border-radius: 10px;
-      padding: 18px;
-      margin-top: 15px;
-      line-height: 1.7;
-    }
+#results {
+  margin-top: 35px;
+}
 
-    .idea h3 {
-      color: #55b8ff;
-      margin-bottom: 8px;
-    }
+#results h2 {
+  font-size: 25px;
+  margin-bottom: 15px;
+}
 
-    .footer {
-      text-align: center;
-      color: #8294aa;
-      margin-top: 35px;
-      font-size: 13px;
-    }
+#results > p {
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+.idea {
+  background: linear-gradient(145deg, var(--panel), #0d192c);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 24px;
+  margin: 20px 0;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.idea:hover {
+  border-color: #4778b8;
+  transform: translateY(-2px);
+}
+
+.idea h3 {
+  color: var(--blue-light);
+  font-size: 16px;
+  margin: 17px 0 5px;
+}
+
+.idea h3:first-child {
+  font-size: 20px;
+  margin-top: 0;
+}
+
+.idea p {
+  color: #d0d9e8;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.idea button {
+  margin-right: 8px;
+  margin-top: 12px;
+}
+
+#results > button {
+  width: 100%;
+  padding: 16px;
+  font-size: 15px;
+  margin: 15px 0 30px;
+}
+
+@media (min-width: 800px) {
+  body {
+    max-width: 950px;
+    margin: auto;
+  }
+
+  .idea {
+    padding: 30px;
+  }
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 22px 14px;
+  }
+
+  .idea {
+    padding: 18px;
+  }
+
+  button {
+    max-width: 100%;
+  }
+}
   </style>
 </head>
 
