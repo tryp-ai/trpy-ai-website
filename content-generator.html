@@ -172,6 +172,7 @@
 
 
 <script>
+
 function generateIdeas() {
   const business = document.getElementById("business").value.trim();
   const products = document.getElementById("products").value.trim();
@@ -180,8 +181,7 @@ function generateIdeas() {
   const results = document.getElementById("results");
 
   if (!business || !products) {
-    results.textContent =
-      "Please enter your business name and products or services.";
+    results.textContent = "Please enter your business name and products or services.";
     return;
   }
 
@@ -224,14 +224,16 @@ function generateIdeas() {
     }
   ];
 
-  const resultsHeading = document.createElement("h2");
-  resultsHeading.textContent = "V5 Campaign Planner: " + business;
+  const allCampaigns = [];
 
-  results.replaceChildren(resultsHeading);
+  results.replaceChildren();
+
+  const heading = document.createElement("h2");
+  heading.textContent = "V6 Campaign Planner: " + business;
+  results.appendChild(heading);
 
   const intro = document.createElement("p");
-  intro.textContent =
-    "Platform: " + platform + " | Goal: " + goal;
+  intro.textContent = "Platform: " + platform + " | Goal: " + goal;
   results.appendChild(intro);
 
   const tip = document.createElement("p");
@@ -240,6 +242,34 @@ function generateIdeas() {
   results.appendChild(tip);
 
   productList.forEach(function(product) {
+    const captions = styles.map(style => ({
+      name: style.name,
+      text: style.caption(product)
+    }));
+
+    const campaignText = [
+      "PRODUCT: " + product,
+      "BUSINESS: " + business,
+      "PLATFORM: " + platform,
+      "GOAL: " + goal,
+      "",
+      ...captions.flatMap(caption => [
+        caption.name + " CAPTION:",
+        caption.text,
+        ""
+      ]),
+      "CONTENT STRATEGY:",
+      "Create content featuring " + product +
+      ". Focus on the campaign goal: " + goal +
+      ". " + platformTips[platform],
+      "",
+      "CALL TO ACTION:",
+      "Invite your audience to learn more about " +
+      product + " and share their opinions."
+    ].join("\n");
+
+    allCampaigns.push(campaignText);
+
     const card = document.createElement("div");
     card.className = "idea";
 
@@ -247,15 +277,28 @@ function generateIdeas() {
     title.textContent = "Campaign: " + product;
     card.appendChild(title);
 
-    styles.forEach(function(style, index) {
-      const styleHeading = document.createElement("h3");
-      styleHeading.textContent =
-        "Caption " + (index + 1) + ": " + style.name;
+    captions.forEach(function(caption, index) {
+      const subheading = document.createElement("h3");
+      subheading.textContent =
+        "Caption " + (index + 1) + ": " + caption.name;
 
-      const caption = document.createElement("p");
-      caption.textContent = style.caption(product);
+      const paragraph = document.createElement("p");
+      paragraph.textContent = caption.text;
 
-      card.append(styleHeading, caption);
+      const copyButton = document.createElement("button");
+      copyButton.type = "button";
+      copyButton.textContent = "Copy caption";
+
+      copyButton.addEventListener("click", async function() {
+        try {
+          await navigator.clipboard.writeText(caption.text);
+          copyButton.textContent = "Copied!";
+        } catch (error) {
+          copyButton.textContent = "Copy unavailable";
+        }
+      });
+
+      card.append(subheading, paragraph, copyButton);
     });
 
     const strategyHeading = document.createElement("h3");
@@ -272,16 +315,63 @@ function generateIdeas() {
 
     const cta = document.createElement("p");
     cta.textContent =
-      "Invite your audience to learn more about " + product +
-      " and share their opinions.";
+      "Invite your audience to learn more about " +
+      product + " and share their opinions.";
+
+    const copyCampaignButton = document.createElement("button");
+    copyCampaignButton.type = "button";
+    copyCampaignButton.textContent = "Copy entire campaign";
+
+    copyCampaignButton.addEventListener("click", async function() {
+      try {
+        await navigator.clipboard.writeText(campaignText);
+        copyCampaignButton.textContent = "Campaign copied!";
+      } catch (error) {
+        copyCampaignButton.textContent = "Copy unavailable";
+      }
+    });
 
     card.append(
       strategyHeading, strategy,
-      ctaHeading, cta
+      ctaHeading, cta,
+      copyCampaignButton
     );
 
     results.appendChild(card);
   });
+
+  const downloadButton = document.createElement("button");
+  downloadButton.type = "button";
+  downloadButton.textContent = "Download complete campaign";
+
+  downloadButton.addEventListener("click", function() {
+    const completePlan = [
+      "TRPY AI - CAMPAIGN PLAN",
+      "Business: " + business,
+      "Platform: " + platform,
+      "Goal: " + goal,
+      "",
+      ...allCampaigns
+    ].join("\n\n");
+
+    const file = new Blob([completePlan], {
+      type: "text/plain;charset=utf-8"
+    });
+
+    const fileURL = URL.createObjectURL(file);
+    const link = document.createElement("a");
+
+    link.href = fileURL;
+    link.download = "TRPY-AI-Campaign-Plan.txt";
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    URL.revokeObjectURL(fileURL);
+  });
+
+  results.appendChild(downloadButton);
 }
 </script>
 
